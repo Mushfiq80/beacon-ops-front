@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   LayoutDashboard,
+  Grid3x3,
+  Globe2,
   ShieldCheck,
   Radio,
   LifeBuoy,
@@ -35,6 +37,8 @@ import { ModeToggle } from "@/components/live/kit";
 
 const items = [
   { href: "/", key: "overview", icon: LayoutDashboard, group: "ops" },
+  { href: "/districts", key: "districts", icon: Grid3x3, group: "ops" },
+  { href: "/events", key: "events", icon: Globe2, group: "ops" },
   { href: "/prepare", key: "prepare", icon: ShieldCheck, group: "ops" },
   { href: "/respond", key: "respond", icon: Radio, group: "ops" },
   { href: "/recover", key: "recover", icon: LifeBuoy, group: "ops" },

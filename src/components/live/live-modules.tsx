@@ -406,7 +406,7 @@ export function LiveAgents() {
   };
   return (
     <div className="flex flex-col gap-5 p-4 md:p-6">
-      <LiveHero kicker="AI agents · live" title="Twelve agents. Read and propose only."
+      <LiveHero kicker="AI agents · live" title="Thirteen agents. Read and propose only."
         subtitle="Each agent calls tools through one MCP server with scoped permissions. Every run is logged with trigger, tools, model and outcome."
         right={<Input type="password" className="h-8 w-48" placeholder="Admin key to run now" value={key} onChange={(e) => setKey(e.target.value)} />} />
       <State loading={agents.loading} error={agents.error}>

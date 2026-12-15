@@ -122,6 +122,7 @@ export const ROADMAP = [
 ];
 
 export const CHANGELOG = [
+  { version: "1.1.0", date: "2026-12-15", note: "National Command: all 64 districts x 16 hazards (cyclone to boat capsize) scored live from Open-Meteo, GloFAS rivers, GDACS/USGS/EONET and Bangla + English news; district risk matrix; NASA GIBS satellite layers; 13th agent (District Risk Scanner)." },
   { version: "1.0.0", date: "2026-11-25", note: "Live mode: real GDACS, USGS, NASA EONET, Open-Meteo and news data from the FastAPI backend; 12 agents running; human-gated approvals" },
   { version: "0.4.0", date: "2026-11-20", note: "/docs module: pitch deck, technical docs, live metrics, admin visibility and scheduling" },
   { version: "0.3.0", date: "2026-11-20", note: "Separate frontend and backend repositories; FastAPI scaffold, Supabase schema, 5 MCP servers" },

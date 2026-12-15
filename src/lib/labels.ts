@@ -58,7 +58,9 @@ export const taskStatusLabel: Record<TaskStatus, { text: string; variant: "succe
 
 export const nav = {
   en: {
-    overview: "Overview",
+    overview: "National Command",
+    districts: "District Matrix",
+    events: "Global Events",
     prepare: "Prepare",
     respond: "Respond",
     recover: "Recover",
@@ -70,7 +72,9 @@ export const nav = {
     settings: "Settings",
   },
   bn: {
-    overview: "সারসংক্ষেপ",
+    overview: "জাতীয় কমান্ড",
+    districts: "জেলা ম্যাট্রিক্স",
+    events: "বৈশ্বিক ঘটনা",
     prepare: "প্রস্তুতি",
     respond: "সাড়া",
     recover: "পুনরুদ্ধার",

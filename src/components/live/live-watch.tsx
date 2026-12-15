@@ -45,7 +45,7 @@ export function LiveWatch() {
       <LiveHero
         kicker={`Live · ${ov.data?.country ?? "Bangladesh"} · updated ${ago(String(c.last_agent_run ?? ""))}`}
         title={lang === "bn" ? "লাইভ পর্যবেক্ষণ: এই মুহূর্তে কী ঘটছে" : "Live Watch: what is happening right now"}
-        subtitle="Real feeds from GDACS, USGS, NASA EONET, Open-Meteo and national news, read by 12 AI agents. Nothing is sent or published without a named officer."
+        subtitle="Real feeds from GDACS, USGS, NASA EONET, Open-Meteo and national news, read by 13 AI agents. Nothing is sent or published without a named officer."
         right={
           <div className="flex items-center gap-1 rounded-full border bg-card/70 p-0.5 text-xs font-semibold backdrop-blur">
             {(["country", "region", "world"] as const).map((s) => (

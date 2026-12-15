@@ -69,7 +69,7 @@ const MODULES = [
   { name: "Recover", href: "/recover", note: "Damage ranges, allocation" },
   { name: "Intel & Sources", href: "/intel", note: "News, agencies, YouTube, satellite" },
   { name: "Press Verification", href: "/press", note: "AI verify + human confirm on map" },
-  { name: "AI Agents", href: "/agents", note: "12 agents, MCP tools, runs" },
+  { name: "AI Agents", href: "/agents", note: "13 agents, MCP tools, runs" },
   { name: "Ask Beacon", href: "/copilot", note: "Bangla/English copilot" },
   { name: "Integrations", href: "/integrations", note: "20 data sources" },
   { name: "Settings", href: "/settings", note: "Roles, languages" },
@@ -361,7 +361,7 @@ export function DocsView() {
             <div className="font-mono text-xs uppercase tracking-widest text-primary">Late Light Labs · International AI Builders Congress 2026</div>
             <h1 className="font-display mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">Beacon Ops</h1>
             <p className="mt-2 text-xl text-muted-foreground">AI for Disaster Operations · Prepare · Respond · Recover</p>
-            <p className="mt-4 max-w-3xl text-[15px]">An AI operations desk for disaster agencies. Twelve agents read official feeds, media, satellites and field reports; officers approve every message and confirm every published number. <span className="font-semibold">AI proposes, humans decide.</span></p>
+            <p className="mt-4 max-w-3xl text-[15px]">An AI operations desk for disaster agencies. Thirteen agents read official feeds, media, satellites and field reports; officers approve every message and confirm every published number. <span className="font-semibold">AI proposes, humans decide.</span></p>
             <div className="mt-6 flex flex-wrap gap-2">
               <a href={REPOS.demo} target="_blank" rel="noreferrer"><Button size="sm">Open live demo <ArrowRight className="size-4" /></Button></a>
               <a href={REPOS.frontend} target="_blank" rel="noreferrer"><Button size="sm" variant="outline">Frontend repo <ExternalLink className="size-3.5" /></Button></a>
