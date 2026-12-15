@@ -122,6 +122,7 @@ export const ROADMAP = [
 ];
 
 export const CHANGELOG = [
+  { version: "1.0.0", date: "2026-11-25", note: "Live mode: real GDACS, USGS, NASA EONET, Open-Meteo and news data from the FastAPI backend; 12 agents running; human-gated approvals" },
   { version: "0.4.0", date: "2026-11-20", note: "/docs module: pitch deck, technical docs, live metrics, admin visibility and scheduling" },
   { version: "0.3.0", date: "2026-11-20", note: "Separate frontend and backend repositories; FastAPI scaffold, Supabase schema, 5 MCP servers" },
   { version: "0.2.0", date: "2026-11-20", note: "House design system (light/dark), Leaflet ops map with track, cone, pins and NASA GIBS layers" },

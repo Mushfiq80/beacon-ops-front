@@ -30,6 +30,8 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { Avatar, AvatarFallback, TooltipProvider } from "@/components/ui/misc";
 import { BeaconLogo } from "@/components/layout/logo";
 import { fmtTime, SCENARIO_NOW } from "@/lib/time";
+import { useMode, API_URL } from "@/lib/live";
+import { ModeToggle } from "@/components/live/kit";
 
 const items = [
   { href: "/", key: "overview", icon: LayoutDashboard, group: "ops" },
@@ -101,14 +103,29 @@ function Sidebar() {
   );
 }
 
+function LiveTitle() {
+  return (
+    <div className="flex min-w-0 items-center gap-2">
+      <span className="relative flex size-2.5">
+        <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+        <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
+      </span>
+      <span className="font-display truncate text-[15px] font-bold">Live operations · Bangladesh</span>
+      <Badge variant="success" className="hidden sm:inline-flex">Real feeds</Badge>
+    </div>
+  );
+}
+
 function Topbar() {
+  const mode = useMode((s) => s.mode);
+  const live = mode === "live" && Boolean(API_URL);
   const { resolvedTheme, setTheme } = useTheme();
   const { lang, setLang } = useBeacon();
   const pending = useBeacon(
     (s) => s.tasks.filter((t) => t.status === "pending_approval").length + s.claims.filter((c) => c.status === "needs_review" || c.status === "conflict").length
   );
   return (
-    <header className="bg-card sticky top-0 z-30 flex h-14 items-center gap-3 border-b px-4">
+    <header className="bg-card/80 sticky top-0 z-30 flex h-14 items-center gap-3 border-b px-4 backdrop-blur-xl">
       <Sheet>
         <SheetTrigger asChild>
           <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
@@ -122,7 +139,7 @@ function Topbar() {
           <NavList />
         </SheetContent>
       </Sheet>
-      <div className="flex min-w-0 items-center gap-2">
+      {live ? <LiveTitle /> : <div className="flex min-w-0 items-center gap-2">
         <span className="relative flex size-2.5">
           <span className="bg-destructive absolute inline-flex size-full animate-ping rounded-full opacity-60" />
           <span className="bg-destructive relative inline-flex size-2.5 rounded-full" />
@@ -136,9 +153,10 @@ function Topbar() {
             Simulation
           </span>
         )}
-      </div>
+      </div>}
       <div className="ml-auto flex items-center gap-1.5">
-        <span className="text-muted-foreground hidden font-mono text-[12.5px] whitespace-nowrap lg:inline">{fmtTime(SCENARIO_NOW)} BST</span>
+        <ModeToggle />
+        {!live && <span className="text-muted-foreground hidden font-mono text-[12.5px] whitespace-nowrap xl:inline">{fmtTime(SCENARIO_NOW)} BST</span>}
         <Button variant="ghost" size="sm" onClick={() => setLang(lang === "en" ? "bn" : "en")} aria-label="Toggle language">
           <Languages />
           <span className="text-xs">{lang === "en" ? "বাংলা" : "EN"}</span>
@@ -153,9 +171,9 @@ function Topbar() {
           <Sun className="dark:hidden" />
         </Button>
         <Button variant="ghost" size="icon" asChild aria-label="Approvals">
-          <Link href="/press" className="relative">
+          <Link href={live ? "/prepare" : "/press"} className="relative">
             <Bell />
-            {pending > 0 && (
+            {!live && pending > 0 && (
               <span className="bg-destructive text-white absolute -top-0.5 -right-0.5 grid size-4 place-items-center rounded-full text-[10px] font-bold">
                 {pending}
               </span>
