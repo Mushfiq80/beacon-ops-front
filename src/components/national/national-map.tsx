@@ -88,18 +88,18 @@ export default function NationalMap({ districts, rivers, events, hazard, selecte
         for (const p of polys) holes.push(p[0].map(([x, y]) => [y, x] as [number, number]));
       }
       L.polygon([[[-89, -360], [-89, 360], [89, 360], [89, -360]], ...holes], {
-        pane: "mask", stroke: false, fillColor: "#05090C", fillOpacity: 0.62, interactive: false,
+        pane: "mask", stroke: false, fillColor: "#1A2230", fillOpacity: 0.32, interactive: false,
       }).addTo(m);
-      L.geoJSON(a0, { pane: "border", interactive: false, style: () => ({ color: "#7E86FF", weight: 8, opacity: 0.18, fill: false }) }).addTo(m);
-      L.geoJSON(a0, { pane: "border", interactive: false, style: () => ({ color: "#9EA2FF", weight: 2.2, opacity: 0.95, fill: false }) }).addTo(m);
-      L.geoJSON(a1, { pane: "border", interactive: false, style: () => ({ color: "#7E86FF", weight: 1.1, opacity: 0.55, dashArray: "4 4", fill: false }) }).addTo(m);
+      L.geoJSON(a0, { pane: "border", interactive: false, style: () => ({ color: "#2E3192", weight: 8, opacity: 0.14, fill: false }) }).addTo(m);
+      L.geoJSON(a0, { pane: "border", interactive: false, style: () => ({ color: "#2E3192", weight: 2.2, opacity: 0.95, fill: false }) }).addTo(m);
+      L.geoJSON(a1, { pane: "border", interactive: false, style: () => ({ color: "#2E3192", weight: 1.1, opacity: 0.5, dashArray: "4 4", fill: false }) }).addTo(m);
       for (const f of a1.features) {
         const c = L.geoJSON(f).getBounds().getCenter();
         L.marker(c, { interactive: false, pane: "border", icon: L.divIcon({ className: "", html: `<div class="div-label">${esc(f.properties?.name === "Chittagong" ? "Chattogram" : f.properties?.name === "Barisal" ? "Barishal" : f.properties?.name)}</div>` }) }).addTo(m);
       }
       choro.current = L.geoJSON(a2, {
         pane: "choro",
-        style: () => ({ color: "#7E86FF", weight: 0.6, opacity: 0.45, fillOpacity: 0 }),
+        style: () => ({ color: "#2E3192", weight: 0.6, opacity: 0.35, fillOpacity: 0 }),
         onEachFeature: (f, layer) => {
           const name = f.properties?.name as string;
           layer.on("click", () => stateRef.current.onSelect(name));
@@ -147,8 +147,8 @@ export default function NationalMap({ districts, rivers, events, hazard, selecte
       const lv = d ? levelOf(d, hz) : 0;
       const isSel = name === sel;
       return {
-        color: isSel ? "#FFFFFF" : "#7E86FF", weight: isSel ? 2.6 : 0.6, opacity: isSel ? 1 : 0.45,
-        fillColor: lv ? levelColor(lv) : "#6C72F0", fillOpacity: lv ? 0.2 + lv * 0.12 : isSel ? 0.12 : 0.02,
+        color: isSel ? "#141C24" : "#2E3192", weight: isSel ? 2.8 : 0.6, opacity: isSel ? 1 : 0.35,
+        fillColor: lv ? levelColor(lv) : "#2E3192", fillOpacity: lv ? 0.22 + lv * 0.12 : isSel ? 0.1 : 0.02,
       };
     });
   }

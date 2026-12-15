@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
 import {
   LayoutDashboard,
   Grid3x3,
@@ -16,8 +15,6 @@ import {
   MessageSquareText,
   Plug,
   Settings,
-  Moon,
-  Sun,
   Languages,
   Bell,
   Menu,
@@ -123,7 +120,6 @@ function LiveTitle() {
 function Topbar() {
   const mode = useMode((s) => s.mode);
   const live = mode === "live" && Boolean(API_URL);
-  const { resolvedTheme, setTheme } = useTheme();
   const { lang, setLang } = useBeacon();
   const pending = useBeacon(
     (s) => s.tasks.filter((t) => t.status === "pending_approval").length + s.claims.filter((c) => c.status === "needs_review" || c.status === "conflict").length
@@ -164,15 +160,6 @@ function Topbar() {
         <Button variant="ghost" size="sm" onClick={() => setLang(lang === "en" ? "bn" : "en")} aria-label="Toggle language">
           <Languages />
           <span className="text-xs">{lang === "en" ? "বাংলা" : "EN"}</span>
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Toggle theme"
-          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-        >
-          <Moon className="hidden dark:block" />
-          <Sun className="dark:hidden" />
         </Button>
         <Button variant="ghost" size="icon" asChild aria-label="Approvals">
           <Link href={live ? "/prepare" : "/press"} className="relative">

@@ -30,7 +30,7 @@ export function RiskMatrix() {
   }, [nat.data, sort, q]);
 
   return (
-    <div className="dark flex min-h-full flex-col bg-[var(--background)] text-[var(--foreground)]">
+    <div className="flex min-h-full flex-col bg-[var(--background)] text-[var(--foreground)]">
       <div className="national-hero border-b border-[var(--border)] px-5 pt-5 pb-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -83,7 +83,7 @@ export function RiskMatrix() {
                   const lv = c?.level ?? 0;
                   return (
                     <td key={h.id} title={`${d.name} · ${h.en}: ${LEVELS[lv].en}${c?.reasons?.length ? "\n" + c.reasons.map((r) => `• ${r.source}: ${r.text}`).join("\n") : ""}\nBaseline exposure ${c?.exposure ?? 0}/3`}
-                      className="mcell relative rounded-[4px] text-center" style={{ background: lv ? levelColor(lv) : "var(--card)", opacity: lv ? 1 : 0.9 }}>
+                      className="mcell relative rounded-[4px] text-center" style={{ background: lv ? levelColor(lv) : "var(--muted)" }}>
                       {showExposure && !!c?.exposure && <i className="absolute right-1 bottom-1 rounded-full" style={{ width: 2 + c.exposure * 2, height: 2 + c.exposure * 2, background: lv ? "rgba(255,255,255,.75)" : h.color, opacity: lv ? 1 : 0.55 }} />}
                       {lv > 0 && <span className="font-mono text-[10.5px] font-bold" style={{ color: lv === 1 ? "#1a1a1a" : "#fff" }}>{lv}</span>}
                     </td>

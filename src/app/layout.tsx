@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="h-full">
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} storageKey="beacon.theme">
+        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="beacon.theme">
           <AppShell>{children}</AppShell>
           <Toaster richColors position="bottom-right" />
         </ThemeProvider>

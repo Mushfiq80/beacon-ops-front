@@ -78,7 +78,7 @@ export function NationalConsole() {
   );
 
   return (
-    <div className="dark ops-console flex h-full min-h-[720px] flex-col bg-[var(--background)] text-[var(--foreground)]">
+    <div className="ops-console flex h-full min-h-[720px] flex-col bg-[var(--background)] text-[var(--foreground)]">
       {/* KPI strip */}
       <section className="grid grid-cols-2 gap-px border-b border-[var(--border)] bg-[var(--border)] md:grid-cols-4 xl:grid-cols-8">
         <Kpi tone="l4" label={bn ? "মহাবিপদ" : "Severe"} value={levelCounts[4]} sub="districts" />
@@ -95,7 +95,7 @@ export function NationalConsole() {
 
       {/* hazard bar */}
       <section className="flex items-center gap-1.5 overflow-x-auto border-b border-[var(--border)] bg-[var(--card)] px-3 py-2 scrollbar-thin">
-        <HzChip active={hazard === "all"} onClick={() => setHazard("all")} color="#9EA2FF" label={bn ? "সব দুর্যোগ" : "All hazards"} count={districts.filter((d) => d.max_level >= 2).length} />
+        <HzChip active={hazard === "all"} onClick={() => setHazard("all")} color="#2E3192" label={bn ? "সব দুর্যোগ" : "All hazards"} count={districts.filter((d) => d.max_level >= 2).length} />
         <span className="mx-1 h-5 w-px shrink-0 bg-[var(--border)]" />
         {HAZARDS.map((h) => (
           <HzChip key={h.id} active={hazard === h.id} onClick={() => setHazard(hazard === h.id ? "all" : h.id)} color={h.color} label={bn ? h.bn : h.en} count={hzCounts[h.id]} Icon={h.icon} />
@@ -154,7 +154,7 @@ export function NationalConsole() {
               <div className="mt-1.5 flex items-center gap-1">
                 {LEVELS.map((l) => (
                   <span key={l.n} className="flex items-center gap-1 text-[10.5px]">
-                    <i className="inline-block size-2.5 rounded-sm" style={{ background: l.n ? l.color : "transparent", border: l.n ? 0 : "1px solid #7E86FF" }} />
+                    <i className="inline-block size-2.5 rounded-sm" style={{ background: l.n ? l.color : "transparent", border: l.n ? 0 : "1px solid #2E3192" }} />
                     <span className="mr-1.5 text-[var(--muted-foreground)]">{bn ? l.bn : l.en}</span>
                   </span>
                 ))}
@@ -260,7 +260,7 @@ function AlertRow({ d, hazard, bn, active, onClick }: { d: NatDistrict; hazard: 
             {cells.map(([h, c]) => {
               const H = HZ[h as HazardId];
               return (
-                <span key={h} className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-semibold" style={{ background: `color-mix(in srgb, ${H.color} 18%, transparent)`, color: H.color }}>
+                <span key={h} className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-semibold" style={{ background: `color-mix(in srgb, ${H.color} 16%, transparent)`, color: `color-mix(in srgb, ${H.color} 62%, #141c24)` }}>
                   <H.icon className="size-3" />{bn ? H.bn : H.en}
                   <i className="ml-0.5 size-1.5 rounded-full" style={{ background: levelColor(c.level) }} />
                 </span>
@@ -306,13 +306,13 @@ function DistrictPanel({ d, bn, onClose }: { d: NatDistrict; bn: boolean; onClos
           <div className="h-[130px]">
             <ResponsiveContainer>
               <ComposedChart data={chart} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
-                <XAxis dataKey="day" tick={{ fontSize: 10, fill: "#8fa3ac" }} axisLine={false} tickLine={false} />
-                <YAxis yAxisId="r" tick={{ fontSize: 10, fill: "#8fa3ac" }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="day" tick={{ fontSize: 10, fill: "#56636F" }} axisLine={false} tickLine={false} />
+                <YAxis yAxisId="r" tick={{ fontSize: 10, fill: "#56636F" }} axisLine={false} tickLine={false} />
                 <YAxis yAxisId="t" orientation="right" hide domain={["dataMin - 3", "dataMax + 3"]} />
-                <Tooltip contentStyle={{ background: "#16222a", border: "1px solid #2f4350", borderRadius: 8, fontSize: 12 }} />
+                <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #d9dfe7", borderRadius: 8, fontSize: 12 }} />
                 <Bar yAxisId="r" dataKey="rain" name="Rain mm" fill="#3E8EF7" radius={[3, 3, 0, 0]} />
                 <Line yAxisId="t" dataKey="tmax" name="Max °C" stroke="#F08A24" strokeWidth={2} dot={false} />
-                <Line yAxisId="t" dataKey="tmin" name="Min °C" stroke="#7FD3F0" strokeWidth={2} dot={false} />
+                <Line yAxisId="t" dataKey="tmin" name="Min °C" stroke="#1F6FC0" strokeWidth={2} dot={false} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -361,7 +361,7 @@ function DistrictPanel({ d, bn, onClose }: { d: NatDistrict; bn: boolean; onClos
               <a href={n.url} target="_blank" rel="noopener" className="group block rounded-md border border-[var(--border)] p-2 hover:border-[var(--input)]">
                 <div className={cn("line-clamp-2 text-[12px] leading-snug group-hover:text-[var(--ring)]", n.lang === "bn" && "bn")}>{n.title}</div>
                 <div className="mt-0.5 flex items-center gap-1.5 text-[10.5px] text-[var(--muted-foreground)]">
-                  {n.hazard && HZ[n.hazard as HazardId] && <span style={{ color: HZ[n.hazard as HazardId].color }}>{HZ[n.hazard as HazardId].en}</span>}
+                  {n.hazard && HZ[n.hazard as HazardId] && <span style={{ color: `color-mix(in srgb, ${HZ[n.hazard as HazardId].color} 62%, #141c24)` }}>{HZ[n.hazard as HazardId].en}</span>}
                   <span>{n.source_name}</span>· <span>{n.published_at ? ago(n.published_at) : ""}</span><ExternalLink className="ml-auto size-3" />
                 </div>
               </a>
@@ -391,7 +391,7 @@ function RiverRow({ r }: { r: RiverPoint }) {
   const q = (r.series?.q ?? []).filter((v): v is number => v != null);
   const mx = Math.max(...q, 1), mn = Math.min(...q, 0);
   const pts = q.map((v, i) => `${(i / Math.max(1, q.length - 1)) * 100},${28 - ((v - mn) / Math.max(1, mx - mn)) * 26}`).join(" ");
-  const col = r.status === "alert" ? "#E5484D" : r.status === "rising" ? "#F08A24" : r.status === "falling" ? "#3FC57E" : "#8fa3ac";
+  const col = r.status === "alert" ? "#E5484D" : r.status === "rising" ? "#F08A24" : r.status === "falling" ? "#3FC57E" : "#8693A0";
   return (
     <div className="mb-1.5 flex items-center gap-2 rounded-md border border-[var(--border)] p-2">
       <div className="min-w-0 flex-1">

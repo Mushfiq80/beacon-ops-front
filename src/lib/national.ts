@@ -37,8 +37,8 @@ export const HZ = Object.fromEntries(HAZARDS.map((h) => [h.id, h])) as Record<Ha
 export const WindIcon = Wind;
 
 export const LEVELS = [
-  { n: 0, en: "Normal", bn: "স্বাভাবিক", color: "#2A3A44" },
-  { n: 1, en: "Watch", bn: "নজরে", color: "#E9C53A" },
+  { n: 0, en: "Normal", bn: "স্বাভাবিক", color: "#E3E8EE" },
+  { n: 1, en: "Watch", bn: "নজরে", color: "#E2B714" },
   { n: 2, en: "Advisory", bn: "সতর্কতা", color: "#F08A24" },
   { n: 3, en: "Warning", bn: "বিপদ", color: "#E5484D" },
   { n: 4, en: "Severe", bn: "মহাবিপদ", color: "#B03AE0" },
